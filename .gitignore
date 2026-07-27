@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+
+# Results are committed on purpose: the figures and tables in the README are
+# generated from them, and they are small.

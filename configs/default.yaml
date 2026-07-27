@@ -1,0 +1,48 @@
+# Experiment grid for the ansatz profiler.
+# Runtime on a laptop CPU with these settings is a few minutes end to end.
+
+seed: 20260726
+
+ansatze: [product, sim9, sim19, hardware_efficient, strongly_entangling, two_design]
+
+expressibility:
+  # Depth sweep at fixed width, plus a width sweep at fixed depth.
+  n_qubits: [4]
+  depths: [1, 2, 3, 4, 5, 6, 8, 10]
+  width_scan:
+    n_qubits: [2, 3, 4, 5, 6]
+    depths: [4]
+  samples: 8000        # state vectors; fidelities are formed from disjoint pairs
+  bootstrap: 300
+  include_haar_control: true
+
+gradients:
+  n_qubits: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  depths: [1, 2, 4, 6, 8]
+  localities: [global, local]
+  samples: 400         # random parameter vectors per configuration
+  chunk: 50            # batch size for the reverse-mode pass
+
+noise:
+  # Density-matrix simulation: no parameter broadcasting, so this is the slow
+  # study (~20 min). Depth, not width, is the axis a noise-induced plateau lives on.
+  ansatze: [sim19, hardware_efficient, strongly_entangling, two_design]
+  n_qubits: [4]
+  depths: [1, 2, 4, 6, 8, 12, 16]
+  rates: [0.0, 0.01, 0.03]     # depolarising probability per gate
+  localities: [global, local]
+  samples: 50
+  purity_samples: 20
+  width_check:                 # the same effect at a second width, cheaply
+    ansatz: hardware_efficient
+    n_qubits: 6
+    depths: [1, 4, 8, 12]
+    rate: 0.01
+
+landscape:
+  # Two widths at fixed depth: width is the axis a barren plateau lives on.
+  ansatz: hardware_efficient
+  n_qubits: [4, 10]
+  depth: 6
+  localities: [global, local]
+  resolution: 61
